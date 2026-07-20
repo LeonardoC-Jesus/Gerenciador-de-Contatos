@@ -11,6 +11,6 @@ public class Contato {
 
     private Long id;
     private String nome;
-    private Email email;
-    private Telefone telefone;
+    private String email;
+    private String telefone;
 }
