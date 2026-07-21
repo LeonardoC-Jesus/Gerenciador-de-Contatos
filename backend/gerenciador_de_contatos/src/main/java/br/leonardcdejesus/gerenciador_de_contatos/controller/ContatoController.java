@@ -6,12 +6,15 @@ import br.leonardcdejesus.gerenciador_de_contatos.exception.NotFoundException;
 import br.leonardcdejesus.gerenciador_de_contatos.exception.TelefoneFormatException;
 import br.leonardcdejesus.gerenciador_de_contatos.model.Contato;
 import br.leonardcdejesus.gerenciador_de_contatos.service.ContatoService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Validated
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/v1/contatos")
@@ -21,7 +24,7 @@ public class ContatoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void postContato(@RequestBody ContatoRequestDto contatoRequestDto) throws TelefoneFormatException {
+    public void postContato(@Valid @RequestBody ContatoRequestDto contatoRequestDto) throws TelefoneFormatException {
         contatoService.criarContato(contatoRequestDto);
     }
 
