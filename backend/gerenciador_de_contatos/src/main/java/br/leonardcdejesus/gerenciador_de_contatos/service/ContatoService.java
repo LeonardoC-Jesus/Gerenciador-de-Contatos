@@ -17,10 +17,7 @@ public class ContatoService {
 
     public void criarContato(ContatoRequestDto contatoDto) throws TelefoneFormatException {
 
-        String telefoneRegex =  "^(?:(?:\\+|00)?(55)\\s?)?(?:\\(?([1-9][0-9])\\)?\\s?)?(?:((?:9\\d|[2-9])\\d{3})\\-?(\\d{4}))$";
         Long idAtual = (long) agenda.size() + 1;
-
-        if (!contatoDto.getTelefone().matches(telefoneRegex)) throw new TelefoneFormatException("Telefone está no formato errado");
 
         Contato contato = Contato.builder()
                 .id(idAtual)

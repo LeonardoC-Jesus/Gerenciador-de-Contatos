@@ -1,5 +1,6 @@
 package br.leonardcdejesus.gerenciador_de_contatos.dto;
 
+import br.leonardcdejesus.gerenciador_de_contatos.validation.Telefone;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.*;
@@ -18,6 +19,7 @@ public class ContatoRequestDto {
     @NotBlank
     private String email;
 
+    @Telefone
     @NotBlank
     private String telefone;
 }
