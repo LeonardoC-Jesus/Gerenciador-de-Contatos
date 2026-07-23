@@ -42,7 +42,7 @@ public class ContatoController {
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public void putContatoById(@PathVariable Long id, @RequestBody ContatoRequestDto contatoRequestDto) throws NotFoundException {
+    public void putContatoById(@Valid @PathVariable Long id, @RequestBody ContatoRequestDto contatoRequestDto) throws NotFoundException {
         contatoService.editarContatoPorId(id, contatoRequestDto);
     }
 
