@@ -59,7 +59,7 @@ public class ContatoService {
        return agendaDto;
     }
 
-    public void editarContatoPorId(Long id, Contato contatoAtualizado) throws NotFoundException {
+    public void editarContatoPorId(Long id, ContatoRequestDto contatoAtualizado) throws NotFoundException {
         Contato contato = agenda.stream().filter(c -> c.getId().equals(id))
                 .findFirst()
                 .orElseThrow(() -> new NotFoundException("Contato não encontrado"));
