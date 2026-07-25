@@ -3,7 +3,6 @@ package br.leonardcdejesus.gerenciador_de_contatos.service;
 import br.leonardcdejesus.gerenciador_de_contatos.dto.ContatoRequestDto;
 import br.leonardcdejesus.gerenciador_de_contatos.dto.ContatoResponseDto;
 import br.leonardcdejesus.gerenciador_de_contatos.exception.NotFoundException;
-import br.leonardcdejesus.gerenciador_de_contatos.exception.TelefoneFormatException;
 import br.leonardcdejesus.gerenciador_de_contatos.model.Contato;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +14,7 @@ public class ContatoService {
 
     private List<Contato> agenda = new ArrayList<>();
 
-    public void criarContato(ContatoRequestDto contatoDto) throws TelefoneFormatException {
+    public void criarContato(ContatoRequestDto contatoDto) {
 
         Long idAtual = (long) agenda.size() + 1;
 

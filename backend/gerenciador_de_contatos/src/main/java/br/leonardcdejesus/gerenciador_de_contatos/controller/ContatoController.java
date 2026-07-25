@@ -3,8 +3,6 @@ package br.leonardcdejesus.gerenciador_de_contatos.controller;
 import br.leonardcdejesus.gerenciador_de_contatos.dto.ContatoRequestDto;
 import br.leonardcdejesus.gerenciador_de_contatos.dto.ContatoResponseDto;
 import br.leonardcdejesus.gerenciador_de_contatos.exception.NotFoundException;
-import br.leonardcdejesus.gerenciador_de_contatos.exception.TelefoneFormatException;
-import br.leonardcdejesus.gerenciador_de_contatos.model.Contato;
 import br.leonardcdejesus.gerenciador_de_contatos.service.ContatoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +22,7 @@ public class ContatoController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void postContato(@Valid @RequestBody ContatoRequestDto contatoRequestDto) throws TelefoneFormatException {
+    public void postContato(@Valid @RequestBody ContatoRequestDto contatoRequestDto) {
         contatoService.criarContato(contatoRequestDto);
     }
 
