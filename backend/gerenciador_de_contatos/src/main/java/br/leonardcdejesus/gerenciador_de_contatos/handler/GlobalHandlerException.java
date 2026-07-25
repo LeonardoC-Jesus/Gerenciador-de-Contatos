@@ -1,5 +1,6 @@
-package br.leonardcdejesus.gerenciador_de_contatos.exception;
+package br.leonardcdejesus.gerenciador_de_contatos.handler;
 
+import br.leonardcdejesus.gerenciador_de_contatos.exception.ErrorResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
